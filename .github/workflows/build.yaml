@@ -39,7 +39,7 @@ jobs:
           path: |
             tests/
             Makefile
-            requirements-dev.txt
+            pyproject.toml
 
   test:
     needs: [build_dists]
@@ -67,7 +67,9 @@ jobs:
         python -m pip install dist/*.whl
     - name: Install Python dependencies
       run: |
-        python -m pip install -r requirements-dev.txt
+        # pip's --group option needs Python 3.9+, so resolve the group with
+        # pipx (which runs on the runner's own Python) to also cover Python 3.8.
+        pipx run dependency-groups dev | xargs python -m pip install
     - name: Disable ptrace security restrictions
       run: |
         echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope

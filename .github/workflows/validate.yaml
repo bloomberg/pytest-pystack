@@ -22,7 +22,8 @@ jobs:
         python-version: "3.14"
     - name: Install Python dependencies
       run: |
-        python3 -m pip install -r requirements-dev.txt
+        python3 -m pip install --upgrade pip
+        python3 -m pip install --group dev
     - name: Install Package
       run: |
         python3 -m pip install -e .

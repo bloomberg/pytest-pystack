@@ -1,7 +1,0 @@
-black
-furo
-isort
-pytest
-pytest-cov
-pytest-xdist
-ruff
