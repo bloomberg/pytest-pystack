@@ -38,6 +38,17 @@ email = "mcorcherojim@bloomberg.net"
 [project.entry-points.pytest11]
 pystack = "pytest_pystack.plugin"
 
+[dependency-groups]
+dev = [
+    "black",
+    "furo",
+    "isort",
+    "pytest",
+    "pytest-cov",
+    "pytest-xdist",
+    "ruff",
+]
+
 
 [tool.towncrier]
 package = "pytest_pystack"
