@@ -334,3 +334,15 @@ def test_pytester(pytester):
 
     _, stderr = capfd.readouterr()
     assert not stderr
+
+
+def test_report_for_tests_sharing_a_name(testdir, monkeypatch):
+    monkeypatch.chdir(testdir.tmpdir)
+    testdir.makepyfile(
+        test_fast="def test_connect():\n    pass\n",
+        test_slow="import time\ndef test_connect():\n    time.sleep(5)\n",
+    )
+
+    result = testdir.runpytest_subprocess("--pystack-threshold=1", "-s")
+
+    assert "PYSTACK  -- test_connect" in result.stderr.str()
