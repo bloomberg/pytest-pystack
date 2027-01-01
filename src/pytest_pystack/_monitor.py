@@ -19,9 +19,10 @@ def monitor(config: PystackConfig, pid, queue, debug_detected):
         if testcase is None:
             break
 
-        if testcase in handled_test_cases:
+        nodeid, name = testcase
+        if nodeid in handled_test_cases:
             continue
-        handled_test_cases.add(testcase)
+        handled_test_cases.add(nodeid)
 
         try:
             new_testcase = queue.get(timeout=config.threshold)
@@ -35,8 +36,8 @@ def monitor(config: PystackConfig, pid, queue, debug_detected):
                 )
         except Empty:
             output = ""
-            output += f"\n\n**** PYSTACK  -- {testcase} ***\n"
-            output += f"Timed out waiting for process {pid} to finish {testcase}:"
+            output += f"\n\n**** PYSTACK  -- {name} ***\n"
+            output += f"Timed out waiting for process {pid} to finish {name}:"
             proc = subprocess.run(
                 [*pystack_cmd, str(pid)],
                 stdout=subprocess.PIPE,

@@ -67,7 +67,7 @@ def pytest_runtest_makereport(item, call):
         and item.config._pystack_queue
         and "pytester" not in item.fixturenames
     ):
-        item.config._pystack_queue.put(item.name)
+        item.config._pystack_queue.put((item.nodeid, item.name))
 
 
 def _get_cli_or_file_value(pytest_config, key):
