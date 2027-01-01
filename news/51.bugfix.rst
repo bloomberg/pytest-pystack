@@ -1,0 +1,1 @@
+Fix missing reports when a test has the same name as an earlier test.
